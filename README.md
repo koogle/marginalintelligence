@@ -8,5 +8,3 @@ A minimal blog by Jakob Frick, built with [Next.js](https://nextjs.org). This is
 - Black and white aesthetic with sharp edges
 - Responsive layout optimized for all devices
 
-
-
