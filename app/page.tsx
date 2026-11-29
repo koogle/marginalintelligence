@@ -3,13 +3,16 @@ import { RisingPostCard } from "./components/RisingPostCard";
 
 export default async function Home() {
   const allPosts = await getAllPosts();
-  const posts = allPosts.map(({ id, title, excerpt, date, readTime }) => ({
-    id,
-    title,
-    excerpt,
-    date,
-    readTime,
-  }));
+  const posts = allPosts.map(
+    ({ id, title, excerpt, date, readTime, draft }) => ({
+      id,
+      title,
+      excerpt,
+      date,
+      readTime,
+      draft,
+    }),
+  );
 
   return (
     <main className="min-h-screen">

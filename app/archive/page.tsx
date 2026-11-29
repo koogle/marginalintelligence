@@ -78,8 +78,13 @@ export default async function Archive() {
                               className="group soft-island flex items-center justify-between gap-4 px-5 py-4"
                             >
                               <div>
-                                <span className="font-ui text-xs text-neutral-400 block mb-0.5">
-                                  {post.date}
+                                <span className="font-ui text-xs text-neutral-400 flex items-center gap-2 mb-0.5">
+                                  <span>{post.date}</span>
+                                  {post.draft && (
+                                    <span className="border border-black/15 px-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-neutral-500">
+                                      WIP
+                                    </span>
+                                  )}
                                 </span>
                                 <span className="text-lg font-medium text-neutral-900 group-hover:text-black transition-colors">
                                   {post.title}

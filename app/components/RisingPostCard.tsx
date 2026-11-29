@@ -9,6 +9,7 @@ export interface PostSummary {
   excerpt: string;
   date: string;
   readTime: string;
+  draft?: boolean;
 }
 
 interface RisingPostCardProps {
@@ -83,7 +84,7 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
         isAboveFold ? { animationDelay: `${index * 65}ms` } : undefined
       }
     >
-      <div className="mb-3">
+      <div className="mb-3 flex items-baseline justify-between gap-4">
         <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950">
           <Link
             href={`/posts/${post.id}`}
@@ -92,6 +93,11 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
             {post.title}
           </Link>
         </h3>
+        {post.draft && (
+          <span className="font-ui shrink-0 border border-black/15 px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+            WIP
+          </span>
+        )}
       </div>
 
       <p className="text-[1.0625rem] leading-[1.8] text-neutral-700 mb-6">

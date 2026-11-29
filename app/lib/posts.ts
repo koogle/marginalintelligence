@@ -282,14 +282,8 @@ export async function getPost(id: string): Promise<Post | null> {
   }
 }
 
-export async function getAllPosts(
-  options: { includeDrafts?: boolean } = {},
-): Promise<Post[]> {
-  const { includeDrafts = false } = options;
-  const postIds = Object.keys(posts).filter(
-    (id) => includeDrafts || !posts[id].draft,
-  );
-  const postPromises = postIds.map(getPost);
+export async function getAllPosts(): Promise<Post[]> {
+  const postPromises = Object.keys(posts).map(getPost);
   const allPosts = await Promise.all(postPromises);
   return allPosts
     .filter((post): post is Post => post !== null)

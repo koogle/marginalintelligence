@@ -54,8 +54,8 @@ export default async function Post({
               {post.draft && (
                 <>
                   <span className="mx-2.5 text-neutral-300">/</span>
-                  <span className="uppercase tracking-[0.14em] text-xs text-neutral-400">
-                    Draft
+                  <span className="border border-black/15 px-1.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                    WIP
                   </span>
                 </>
               )}
