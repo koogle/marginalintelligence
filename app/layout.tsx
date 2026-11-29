@@ -22,7 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inconsolata.variable}>
-      <body className="min-h-screen antialiased">
+      <body className="min-h-screen bg-white text-neutral-950 antialiased">
         <Header />
         {children}
         <Footer />
@@ -37,16 +37,7 @@ function Header() {
       <div className="max-w-[68rem] mx-auto px-6 sm:px-8">
         <div className="lg:grid lg:grid-cols-[minmax(0,69%)_1fr] lg:gap-10 items-baseline">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
-            <Link
-              href="/"
-              className="group inline-flex items-baseline gap-2.5 text-neutral-900"
-            >
-              <span
-                aria-hidden="true"
-                className="font-ui text-base text-neutral-400 transition-colors duration-300 group-hover:text-neutral-900"
-              >
-                &#167;
-              </span>
+            <Link href="/" className="text-neutral-950">
               <span className="font-ui font-bold text-lg sm:text-xl tracking-[0.08em] uppercase">
                 Marginal Intelligence
               </span>
@@ -57,7 +48,7 @@ function Header() {
                 <li>
                   <Link
                     href="/"
-                    className="transition-colors duration-200 hover:text-neutral-950 underline-offset-4 hover:underline"
+                    className="transition-colors duration-200 hover:text-black underline-offset-4 hover:underline"
                   >
                     Home
                   </Link>
@@ -65,7 +56,7 @@ function Header() {
                 <li>
                   <Link
                     href="/about"
-                    className="transition-colors duration-200 hover:text-neutral-950 underline-offset-4 hover:underline"
+                    className="transition-colors duration-200 hover:text-black underline-offset-4 hover:underline"
                   >
                     About
                   </Link>
@@ -73,7 +64,7 @@ function Header() {
                 <li>
                   <Link
                     href="/archive"
-                    className="transition-colors duration-200 hover:text-neutral-950 underline-offset-4 hover:underline"
+                    className="transition-colors duration-200 hover:text-black underline-offset-4 hover:underline"
                   >
                     Archive
                   </Link>
@@ -84,7 +75,7 @@ function Header() {
 
           <div className="hidden lg:block pl-5 border-l border-black/[0.06]">
             <p className="text-xs italic text-neutral-400 leading-relaxed">
-              notes &amp; essays from the margins
+              notes from the margins
             </p>
           </div>
         </div>
@@ -103,7 +94,7 @@ function Footer() {
             <li>
               <a
                 href="https://x.com/frick_jakob"
-                className="transition-colors duration-200 hover:text-neutral-950 underline-offset-4 hover:underline"
+                className="transition-colors duration-200 hover:text-black underline-offset-4 hover:underline"
               >
                 X
               </a>
@@ -111,7 +102,7 @@ function Footer() {
             <li>
               <a
                 href="https://github.com/koogle"
-                className="transition-colors duration-200 hover:text-neutral-950 underline-offset-4 hover:underline"
+                className="transition-colors duration-200 hover:text-black underline-offset-4 hover:underline"
               >
                 GitHub
               </a>

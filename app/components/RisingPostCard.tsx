@@ -37,23 +37,29 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
     }
 
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let settleTimer: ReturnType<typeof setTimeout> | undefined;
 
-    const reveal = (delayMs: number) => {
+    const reveal = () => {
       setHasRisen(true);
-      timer = setTimeout(() => setSettled(true), delayMs + 850);
+      settleTimer = setTimeout(() => setSettled(true), 860);
     };
 
     const rect = el.getBoundingClientRect();
     const initiallyVisible = rect.top < window.innerHeight * 0.96;
 
     if (initiallyVisible) {
-      const stagger = Math.min(index, 4) * 110;
+      const stagger = Math.min(index, 3) * 85;
       const raf = requestAnimationFrame(() => {
-        timer = setTimeout(() => reveal(stagger), stagger);
+        if (stagger === 0) {
+          reveal();
+        } else {
+          timer = setTimeout(reveal, stagger);
+        }
       });
       return () => {
         cancelAnimationFrame(raf);
         if (timer) clearTimeout(timer);
+        if (settleTimer) clearTimeout(settleTimer);
       };
     }
 
@@ -61,7 +67,7 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            reveal(0);
+            reveal();
             observer.disconnect();
             break;
           }
@@ -69,7 +75,7 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
       },
       {
         threshold: 0.08,
-        rootMargin: "0px 0px -32px 0px",
+        rootMargin: "0px 0px -24px 0px",
       },
     );
 
@@ -78,25 +84,24 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
     return () => {
       observer.disconnect();
       if (timer) clearTimeout(timer);
+      if (settleTimer) clearTimeout(settleTimer);
     };
   }, [index]);
 
   return (
     <article
       ref={cardRef}
-      className={`group feather-card relative rounded-2xl bg-white p-7 sm:p-9 ${
-        hasRisen ? "feather-card--risen" : "feather-card--flat"
-      } ${settled ? "feather-card--settled" : ""}`}
+      className={`group feather-island relative bg-white px-7 py-8 sm:px-9 sm:py-9 ${
+        hasRisen ? "feather-island--risen" : "feather-island--flat"
+      } ${settled ? "feather-island--settled" : ""}`}
     >
-      <div className="flex items-baseline justify-between gap-4 mb-3">
-        <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">
+      <div className="mb-3">
+        <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950">
           <Link
             href={`/posts/${post.id}`}
             className="after:absolute after:inset-0 focus-visible:outline-none"
           >
-            <span className="transition-colors duration-300 group-hover:text-black">
-              {post.title}
-            </span>
+            {post.title}
           </Link>
         </h3>
       </div>
@@ -105,7 +110,7 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
         {post.excerpt}
       </p>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="font-ui text-sm text-neutral-500 flex items-center">
           <span>{post.date}</span>
           <span className="mx-2.5 text-neutral-300">/</span>
@@ -114,10 +119,10 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
 
         <span
           aria-hidden="true"
-          className="font-ui inline-flex items-center gap-2 rounded-full bg-neutral-100/80 px-4 py-1.5 text-sm font-medium text-neutral-800 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-neutral-900 group-hover:text-white"
+          className="font-ui inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors duration-300 group-hover:text-black"
         >
           Read
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
         </span>
       </div>
     </article>

@@ -15,8 +15,9 @@ export default function About() {
                 share.
               </p>
               <p>
-                The name references the intelligence of ideas written in the
-                margins and also my own marginal intelligence.
+                The name references two things: some of the best ideas I have
+                read are scribbled in the margins, and my own view of my mental
+                faculties.
               </p>
             </div>
           </div>
@@ -29,8 +30,7 @@ export default function About() {
               Margin Note
             </p>
             <p className="text-sm leading-relaxed text-neutral-500">
-              Posts are published as living sketches and may grow new notes in
-              the margins as ideas evolve.
+              writing in the margins, some finished, some work in progress
             </p>
           </aside>
         </div>

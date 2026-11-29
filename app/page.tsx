@@ -1,28 +1,22 @@
-import { getBaseUrl } from "./lib/url";
-import { RisingPostCard, type PostSummary } from "./components/RisingPostCard";
+import { getAllPosts } from "./lib/posts";
+import { RisingPostCard } from "./components/RisingPostCard";
 
 export default async function Home() {
-  let posts: PostSummary[] = [];
-  let error: string | null = null;
-
-  const baseUrl = await getBaseUrl();
-
-  try {
-    const response = await fetch(`${baseUrl}/api/posts`);
-    if (!response.ok) {
-      throw new Error("Failed to fetch posts");
-    }
-    posts = await response.json();
-  } catch (err) {
-    error = err instanceof Error ? err.message : "An error occurred";
-  }
+  const allPosts = await getAllPosts();
+  const posts = allPosts.map(({ id, title, excerpt, date, readTime }) => ({
+    id,
+    title,
+    excerpt,
+    date,
+    readTime,
+  }));
 
   return (
     <main className="min-h-screen">
       <div className="max-w-[68rem] mx-auto px-6 sm:px-8 py-8 sm:py-12">
         <div className="lg:grid lg:grid-cols-[minmax(0,69%)_1fr] lg:gap-10 items-start">
           <section aria-labelledby="latest-posts-heading">
-            <div className="flex items-baseline justify-between mb-8">
+            <div className="flex items-baseline justify-between mb-10">
               <h1
                 id="latest-posts-heading"
                 className="font-ui text-sm font-semibold uppercase tracking-[0.16em] text-neutral-500"
@@ -36,14 +30,10 @@ export default async function Home() {
               )}
             </div>
 
-            {error ? (
-              <div className="rounded-2xl bg-white p-6 text-red-700 shadow-sm">
-                Error: {error}
-              </div>
-            ) : posts.length === 0 ? (
+            {posts.length === 0 ? (
               <div className="text-neutral-500">No posts available.</div>
             ) : (
-              <div className="space-y-8">
+              <div className="space-y-12">
                 {posts.map((post, index) => (
                   <RisingPostCard key={post.id} post={post} index={index} />
                 ))}
@@ -58,12 +48,8 @@ export default async function Home() {
             <p className="font-ui text-[0.7rem] uppercase tracking-[0.16em] text-neutral-400 mb-3">
               Marginalia
             </p>
-            <p className="text-sm leading-relaxed text-neutral-500 mb-4">
-              Sketches, essays, and notes scribbled in the margins — published
-              as works in progress and revised over time.
-            </p>
-            <p className="text-xs italic leading-relaxed text-neutral-400">
-              Open any essay to read side-by-side with its margin notes.
+            <p className="text-sm leading-relaxed text-neutral-500">
+              writing in the margins, some finished, some work in progress
             </p>
           </aside>
         </div>
