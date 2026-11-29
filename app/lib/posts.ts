@@ -20,6 +20,7 @@ export interface Post {
   length: number;
   readTime: string;
   marginNotes: MarginNote[];
+  draft?: boolean;
 }
 
 // Function to calculate reading time (assuming 200 words per minute)
@@ -212,6 +213,12 @@ export const posts: Record<
     title: "Seeing China for a week",
     date: "2025-10-21",
   },
+  "malama-model": {
+    id: "malama-model",
+    title: "Training my own LLM from scratch",
+    date: "2026-11-29",
+    draft: true,
+  },
 };
 
 async function parseFrontmatterNotes(
@@ -275,8 +282,14 @@ export async function getPost(id: string): Promise<Post | null> {
   }
 }
 
-export async function getAllPosts(): Promise<Post[]> {
-  const postPromises = Object.keys(posts).map(getPost);
+export async function getAllPosts(
+  options: { includeDrafts?: boolean } = {},
+): Promise<Post[]> {
+  const { includeDrafts = false } = options;
+  const postIds = Object.keys(posts).filter(
+    (id) => includeDrafts || !posts[id].draft,
+  );
+  const postPromises = postIds.map(getPost);
   const allPosts = await Promise.all(postPromises);
   return allPosts
     .filter((post): post is Post => post !== null)

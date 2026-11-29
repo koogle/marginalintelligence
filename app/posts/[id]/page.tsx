@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, posts } from "../../lib/posts";
@@ -6,6 +7,21 @@ import { BackLink } from "../../components/BackLink";
 
 export function generateStaticParams() {
   return Object.keys(posts).map((id) => ({ id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const post = posts[id];
+  if (!post) return {};
+
+  return {
+    title: `${post.title} — Marginal Intelligence`,
+    ...(post.draft ? { robots: { index: false, follow: false } } : {}),
+  };
 }
 
 export default async function Post({
@@ -35,6 +51,14 @@ export default async function Post({
               <span>{post.date}</span>
               <span className="mx-2.5 text-neutral-300">/</span>
               <span>{post.readTime}</span>
+              {post.draft && (
+                <>
+                  <span className="mx-2.5 text-neutral-300">/</span>
+                  <span className="uppercase tracking-[0.14em] text-xs text-neutral-400">
+                    Draft
+                  </span>
+                </>
+              )}
             </div>
           </header>
 
