@@ -1,6 +1,6 @@
 *and yes, it is not very good, but SOTA for something. There are many like it, but this one is mine.*
 
-I recently found myself with some time and [Modal](https://modal.com) credits, so I decided to train an LLM from scratch.
+I recently found myself with some time and [Modal](https://modal.com) credits, so I decided to train an LLM from scratch. While I had the pleasure of being involved in post-training (and a tiny bit of pre-training) and eval of models in the past years, I wanted to see if I can do it myself end to end.
 The outcome is [Malama](https://huggingface.co/jfrick/malama-v0.0.1), named after the beach where I was thinking through most of the decisions for it.
 It is a 1B parameter model that uses the GLM tokenizer and Kimi Delta Attention alongside full attention and was pretrained on 100B tokens before running SFT and RL on coding problems.
 This set of choices probably does not make sense for a commercial effort but it was not really the goal to build a practical model.
@@ -24,11 +24,12 @@ Doing some initial size and training token estimates and then seeing it come thr
 It was a delight how agents were able to help me formulate experiments and side quests, and run them quickly on Modal. For example, I was able to play around with making an earlier version a looped model - there was no benefit, as the problems are currently still in the pretraining phase rather than in the reasoning changes.
 Models are also insanely good at writing custom kernels given a verification function to improve speed in all parts of the process.
 
-Besides the choice of data, architecture and training regimes, a decent part of the time was spent on fixing various problems with resuming and parallelizing training runs. I consider myself lucky that everything fit on an 8xH100 box and I did not worry about cross instance training. In a way the training runs felt very similar to large scale data processing jobs that I spent a lot of my early career with.
+Besides the choice of data, architecture and training regimes, a decent part of the time was spent on fixing various problems with resuming and parallelizing training runs. I consider myself lucky that everything fit on an 8xH100 box and I did not worry about training across multiple hosts. Maintaining and fixing the training runs felt very similar to large scale data processing pipelines that I spent a lot of my early career dealing with.
+
+
 I deliberately wanted training to be defined as workflows of the form:
 
-> **Stages `1 … n`**
-> - **Per stage:** `data` × `model arch` × `config` × `training algo` → output for the next stage
+![Stage definition: each stage is a JSON definition taking configuration and data and outputting a reusable artifact](/images/malama/stage-workflow.svg)
 
 as to be able to explore the space of ideas, which meant taking on a bunch of complexity enabling the work to fit together.
 
