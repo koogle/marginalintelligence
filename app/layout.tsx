@@ -5,8 +5,9 @@ import { Inconsolata } from "next/font/google";
 import Link from "next/link";
 
 const inconsolata = Inconsolata({
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
+  display: "swap",
   variable: "--font-inconsolata",
 });
 
@@ -93,7 +94,7 @@ function Footer() {
           <ul className="flex space-x-5">
             <li>
               <a
-                href="https://x.com/frick_jakob"
+                href="https://x.com/new_io"
                 className="transition-colors duration-200 hover:text-black underline-offset-4 hover:underline"
               >
                 X

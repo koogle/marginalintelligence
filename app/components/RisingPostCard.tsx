@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export interface PostSummary {
@@ -18,11 +17,14 @@ interface RisingPostCardProps {
 }
 
 export function RisingPostCard({ post, index }: RisingPostCardProps) {
+  const isAboveFold = index < 3;
   const cardRef = useRef<HTMLElement | null>(null);
-  const [hasRisen, setHasRisen] = useState(false);
-  const [settled, setSettled] = useState(false);
+  const [hasRisen, setHasRisen] = useState(isAboveFold);
+  const [settled, setSettled] = useState(isAboveFold);
 
   useEffect(() => {
+    if (isAboveFold) return;
+
     const el = cardRef.current;
     if (!el) return;
 
@@ -36,32 +38,12 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
       return;
     }
 
-    let timer: ReturnType<typeof setTimeout> | undefined;
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
 
     const reveal = () => {
       setHasRisen(true);
-      settleTimer = setTimeout(() => setSettled(true), 860);
+      settleTimer = setTimeout(() => setSettled(true), 720);
     };
-
-    const rect = el.getBoundingClientRect();
-    const initiallyVisible = rect.top < window.innerHeight * 0.96;
-
-    if (initiallyVisible) {
-      const stagger = Math.min(index, 3) * 85;
-      const raf = requestAnimationFrame(() => {
-        if (stagger === 0) {
-          reveal();
-        } else {
-          timer = setTimeout(reveal, stagger);
-        }
-      });
-      return () => {
-        cancelAnimationFrame(raf);
-        if (timer) clearTimeout(timer);
-        if (settleTimer) clearTimeout(settleTimer);
-      };
-    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -74,8 +56,8 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -24px 0px",
+        threshold: 0.06,
+        rootMargin: "0px 0px -20px 0px",
       },
     );
 
@@ -83,17 +65,23 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
 
     return () => {
       observer.disconnect();
-      if (timer) clearTimeout(timer);
       if (settleTimer) clearTimeout(settleTimer);
     };
-  }, [index]);
+  }, [isAboveFold]);
+
+  const cardClass = isAboveFold
+    ? "group feather-island--immediate relative bg-white px-7 py-8 sm:px-9 sm:py-9"
+    : `group feather-island relative bg-white px-7 py-8 sm:px-9 sm:py-9 ${
+        hasRisen ? "feather-island--risen" : "feather-island--flat"
+      } ${settled ? "feather-island--settled" : ""}`;
 
   return (
     <article
       ref={cardRef}
-      className={`group feather-island relative bg-white px-7 py-8 sm:px-9 sm:py-9 ${
-        hasRisen ? "feather-island--risen" : "feather-island--flat"
-      } ${settled ? "feather-island--settled" : ""}`}
+      className={cardClass}
+      style={
+        isAboveFold ? { animationDelay: `${index * 65}ms` } : undefined
+      }
     >
       <div className="mb-3">
         <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950">
@@ -122,7 +110,19 @@ export function RisingPostCard({ post, index }: RisingPostCardProps) {
           className="font-ui inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors duration-300 group-hover:text-black"
         >
           Read
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5"
+            />
+          </svg>
         </span>
       </div>
     </article>
