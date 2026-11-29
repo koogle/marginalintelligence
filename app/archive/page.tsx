@@ -36,7 +36,6 @@ export default function Archive() {
         }
         const posts = await response.json();
 
-        // Transform posts into archive format
         const archiveData: { [year: number]: { [month: string]: Post[] } } = {};
 
         posts.forEach((post: Post) => {
@@ -53,7 +52,6 @@ export default function Archive() {
           archiveData[year][month].push(post);
         });
 
-        // Convert to the required format
         const formattedArchive = Object.entries(archiveData)
           .sort(([yearA], [yearB]) => Number(yearB) - Number(yearA))
           .map(([year, months]) => ({
@@ -61,12 +59,12 @@ export default function Archive() {
             months: Object.entries(months)
               .sort(
                 ([monthA], [monthB]) =>
-                  new Date(`${monthA} 1, ${year}`).getTime() -
-                  new Date(`${monthB} 1, ${year}`).getTime(),
+                  new Date(`${monthB} 1, ${year}`).getTime() -
+                  new Date(`${monthA} 1, ${year}`).getTime(),
               )
-              .map(([name, posts]) => ({
+              .map(([name, monthPosts]) => ({
                 name,
-                posts: posts.sort(
+                posts: monthPosts.sort(
                   (a, b) =>
                     new Date(b.date).getTime() - new Date(a.date).getTime(),
                 ),
@@ -84,85 +82,69 @@ export default function Archive() {
     fetchPosts();
   }, []);
 
-  if (isLoading) {
-    return (
-      <main className="min-h-screen">
-        <div className="max-w-2xl mx-auto px-4 py-12">
-          <h1 className="text-4xl font-bold mb-6 border-b border-black pb-2">
-            Archive
-          </h1>
-          <p>Loading...</p>
-        </div>
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main className="min-h-screen">
-        <div className="max-w-2xl mx-auto px-4 py-12">
-          <h1 className="text-4xl font-bold mb-6 border-b border-black pb-2">
-            Archive
-          </h1>
-          <p className="text-red-500">Error: {error}</p>
-        </div>
-      </main>
-    );
-  }
-
   return (
     <main className="min-h-screen">
-      <div className="max-w-2xl mx-auto px-4 py-12">
-        <h1 className="text-4xl font-bold mb-6 border-b border-black pb-2">
-          Archive
-        </h1>
+      <div className="max-w-[68rem] mx-auto px-6 sm:px-8 py-10 sm:py-14">
+        <div className="lg:w-[69%]">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 mb-10">
+            Archive
+          </h1>
 
-        <div className="space-y-12">
-          {archive.map((yearData) => (
-            <section key={yearData.year}>
-              <h2 className="text-2xl font-bold mb-6">{yearData.year}</h2>
+          {isLoading ? (
+            <div className="space-y-4 animate-pulse">
+              <div className="h-16 rounded-xl bg-white/80" />
+              <div className="h-16 rounded-xl bg-white/80" />
+              <div className="h-16 rounded-xl bg-white/80" />
+            </div>
+          ) : error ? (
+            <p className="text-red-700">Error: {error}</p>
+          ) : (
+            <div className="space-y-12">
+              {archive.map((yearData) => (
+                <section key={yearData.year}>
+                  <h2 className="font-ui text-2xl font-bold text-neutral-900 mb-6">
+                    {yearData.year}
+                  </h2>
 
-              <div className="space-y-8">
-                {yearData.months.map((month) => (
-                  <div key={month.name}>
-                    <h3 className="text-xl font-bold mb-4 border-b border-black pb-2">
-                      {month.name}
-                    </h3>
+                  <div className="space-y-8">
+                    {yearData.months.map((month) => (
+                      <div key={month.name}>
+                        <h3 className="font-ui text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400 mb-4 pb-2 border-b border-black/[0.06]">
+                          {month.name}
+                        </h3>
 
-                    <ul className="space-y-4">
-                      {month.posts.map((post) => (
-                        <li
-                          key={post.id}
-                          className="border-l border-black pl-4"
-                        >
-                          <div className="flex justify-between items-center">
-                            <div>
-                              <span className="text-sm text-gray-600 block">
-                                {post.date}
-                              </span>
+                        <ul className="space-y-3">
+                          {month.posts.map((post) => (
+                            <li key={post.id}>
                               <Link
                                 href={`/posts/${post.id}?from=archive`}
-                                className="font-medium hover:underline"
+                                className="group soft-surface flex items-center justify-between gap-4 rounded-xl px-5 py-4"
                               >
-                                {post.title}
+                                <div>
+                                  <span className="font-ui text-xs text-neutral-400 block mb-0.5">
+                                    {post.date}
+                                  </span>
+                                  <span className="text-lg font-medium text-neutral-900 group-hover:text-black transition-colors">
+                                    {post.title}
+                                  </span>
+                                </div>
+                                <span
+                                  aria-hidden="true"
+                                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-100/80 text-neutral-700 transition-all duration-300 group-hover:bg-neutral-900 group-hover:text-white"
+                                >
+                                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                                </span>
                               </Link>
-                            </div>
-                            <Link
-                              href={`/posts/${post.id}?from=archive`}
-                              className="border border-black p-1 hover:bg-black hover:text-white transition-colors"
-                              aria-label={`Read ${post.title}`}
-                            >
-                              <ArrowRight className="h-4 w-4" />
-                            </Link>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </section>
-          ))}
+                </section>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </main>

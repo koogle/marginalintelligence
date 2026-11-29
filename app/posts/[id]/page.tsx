@@ -1,19 +1,15 @@
 import Link from "next/link";
-import { Merriweather } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getBaseUrl } from "../../lib/url";
+import type { MarginNote } from "../../lib/posts";
 
-// Initialize the Merriweather font
-const merriweather = Merriweather({
-  weight: ["300", "400", "700", "900"],
-  subsets: ["latin"],
-});
-interface Post {
+interface PostData {
   id: string;
   title: string;
   content: string;
   date: string;
   readTime: string;
+  marginNotes?: MarginNote[];
 }
 
 export default async function Post({
@@ -24,7 +20,7 @@ export default async function Post({
   searchParams: Promise<{ from?: string }>;
 }) {
   const resolvedParams = await params;
-  const resovledSearchParams = await searchParams;
+  const resolvedSearchParams = await searchParams;
   const baseUrl = await getBaseUrl();
   const response = await fetch(`${baseUrl}/api/posts/${resolvedParams.id}`);
 
@@ -36,37 +32,71 @@ export default async function Post({
     throw new Error(`Failed to fetch post ${resolvedParams.id}`);
   }
 
-  const post: Post = await response.json();
+  const post: PostData = await response.json();
+  const frontmatterNotes = post.marginNotes ?? [];
 
   return (
-    <main className={`min-h-screen ${merriweather.className}`}>
-      <article className="max-w-2xl mx-auto px-4 py-12">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">{post.title}</h1>
+    <main className="min-h-screen">
+      <article className="max-w-[68rem] mx-auto px-6 sm:px-8 py-10 sm:py-14">
+        <div className="lg:w-[69%]">
+          <header className="mb-10">
+            <h1 className="text-3xl sm:text-4xl md:text-[2.5rem] font-bold tracking-tight leading-[1.18] text-neutral-950 mb-4">
+              {post.title}
+            </h1>
 
-        <div className="flex items-center mb-8 text-sm">
-          <span>{post.date}</span>
-          <span className="mx-2">•</span>
-          <span>{post.readTime}</span>
-        </div>
+            <div className="font-ui flex items-center text-sm text-neutral-500">
+              <span>{post.date}</span>
+              <span className="mx-2.5 text-neutral-300">/</span>
+              <span>{post.readTime}</span>
+            </div>
+          </header>
 
-        <div
-          className="prose prose-lg max-w-none prose-headings:font-bold prose-headings:text-black prose-p:text-black prose-a:text-black prose-a:underline"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
-
-        <div className="mt-12 pt-6 border-t border-black">
-          {resovledSearchParams.from === "archive" ? (
-            <Link
-              href="/archive"
-              className="text-sm font-medium hover:underline"
+          {frontmatterNotes.length > 0 && (
+            <aside
+              aria-label="Article margin notes"
+              className="mb-8 space-y-4 lg:mb-0 lg:float-right lg:clear-right lg:w-[39%] lg:-mr-[44.5%]"
             >
-              ← Back to archive
-            </Link>
-          ) : (
-            <Link href="/" className="text-sm font-medium hover:underline">
-              ← Back to home
-            </Link>
+              {frontmatterNotes.map((note) => (
+                <div
+                  key={note.id}
+                  className="border-l border-black/[0.12] pl-4 text-sm leading-relaxed text-neutral-600"
+                >
+                  {note.label && (
+                    <span className="font-ui block text-[0.7rem] uppercase tracking-[0.14em] text-neutral-400 mb-1">
+                      {note.label}
+                    </span>
+                  )}
+                  <span
+                    className="margin-note-body"
+                    dangerouslySetInnerHTML={{ __html: note.html }}
+                  />
+                </div>
+              ))}
+            </aside>
           )}
+
+          <div
+            className="prose prose-lg max-w-none reading-prose"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+
+          <div className="clear-both mt-16 pt-8 border-t border-black/[0.08]">
+            {resolvedSearchParams.from === "archive" ? (
+              <Link
+                href="/archive"
+                className="font-ui text-sm font-medium text-neutral-600 hover:text-neutral-950 transition-colors underline-offset-4 hover:underline"
+              >
+                &larr; Back to archive
+              </Link>
+            ) : (
+              <Link
+                href="/"
+                className="font-ui text-sm font-medium text-neutral-600 hover:text-neutral-950 transition-colors underline-offset-4 hover:underline"
+              >
+                &larr; Back to home
+              </Link>
+            )}
+          </div>
         </div>
       </article>
     </main>

@@ -1,22 +1,9 @@
-import Link from "next/link";
-import { Inter } from "next/font/google";
-import { ArrowRight } from "lucide-react";
 import { getBaseUrl } from "./lib/url";
-
-// Initialize the Inter font with specific subsets
-const inter = Inter({ subsets: ["latin"] });
-
-interface Post {
-  id: number;
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
-}
+import { RisingPostCard, type PostSummary } from "./components/RisingPostCard";
 
 export default async function Home() {
-  let posts: Post[] = [];
-  let error = null;
+  let posts: PostSummary[] = [];
+  let error: string | null = null;
 
   const baseUrl = await getBaseUrl();
 
@@ -31,41 +18,55 @@ export default async function Home() {
   }
 
   return (
-    <main className={`min-h-screen ${inter.className}`}>
-      <div className="max-w-2xl mx-auto px-4 py-12">
-        <section>
-          <h2 className="text-2xl font-bold mb-6">Latest Posts</h2>
-          {error ? (
-            <div className="text-red-500">Error: {error}</div>
-          ) : posts.length === 0 ? (
-            <div>No posts available</div>
-          ) : (
-            <div className="space-y-12">
-              {posts.map((post) => (
-                <article key={post.id} className="border border-black p-6">
-                  <div className="flex justify-between items-start mb-4">
-                    <h3 className="text-xl font-bold">{post.title}</h3>
-                  </div>
-                  <p className="mb-4">{post.excerpt}</p>
-                  <div className="flex justify-between items-center">
-                    <div className="text-sm">
-                      <span>{post.date}</span>
-                      <span className="mx-2">•</span>
-                      <span>{post.readTime}</span>
-                    </div>
-                    <Link
-                      href={`/posts/${post.id}`}
-                      className="inline-flex items-center border border-black px-4 py-2 font-medium hover:bg-black hover:text-white transition-colors"
-                    >
-                      Read
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+    <main className="min-h-screen">
+      <div className="max-w-[68rem] mx-auto px-6 sm:px-8 py-8 sm:py-12">
+        <div className="lg:grid lg:grid-cols-[minmax(0,69%)_1fr] lg:gap-10 items-start">
+          <section aria-labelledby="latest-posts-heading">
+            <div className="flex items-baseline justify-between mb-8">
+              <h1
+                id="latest-posts-heading"
+                className="font-ui text-sm font-semibold uppercase tracking-[0.16em] text-neutral-500"
+              >
+                Latest Posts
+              </h1>
+              {posts.length > 0 && (
+                <span className="font-ui text-xs text-neutral-400">
+                  {posts.length} {posts.length === 1 ? "essay" : "essays"}
+                </span>
+              )}
             </div>
-          )}
-        </section>
+
+            {error ? (
+              <div className="rounded-2xl bg-white p-6 text-red-700 shadow-sm">
+                Error: {error}
+              </div>
+            ) : posts.length === 0 ? (
+              <div className="text-neutral-500">No posts available.</div>
+            ) : (
+              <div className="space-y-8">
+                {posts.map((post, index) => (
+                  <RisingPostCard key={post.id} post={post} index={index} />
+                ))}
+              </div>
+            )}
+          </section>
+
+          <aside
+            aria-label="Marginalia"
+            className="hidden lg:block sticky top-12 pt-11 pl-6 border-l border-black/[0.06]"
+          >
+            <p className="font-ui text-[0.7rem] uppercase tracking-[0.16em] text-neutral-400 mb-3">
+              Marginalia
+            </p>
+            <p className="text-sm leading-relaxed text-neutral-500 mb-4">
+              Sketches, essays, and notes scribbled in the margins — published
+              as works in progress and revised over time.
+            </p>
+            <p className="text-xs italic leading-relaxed text-neutral-400">
+              Open any essay to read side-by-side with its margin notes.
+            </p>
+          </aside>
+        </div>
       </div>
     </main>
   );

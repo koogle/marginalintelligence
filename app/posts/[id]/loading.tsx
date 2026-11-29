@@ -1,33 +1,23 @@
-import { Merriweather } from "next/font/google";
-
-const merriweather = Merriweather({
-  weight: ["300", "400", "700", "900"],
-  subsets: ["latin"],
-});
-
 export default function Loading() {
   return (
-    <main className={`min-h-screen ${merriweather.className}`}>
-      <article className="max-w-2xl mx-auto px-4 py-12">
-        <div className="animate-pulse">
-          {/* Title skeleton */}
-          <div className="h-8 bg-gray-200 rounded w-3/4 mb-4"></div>
+    <main className="min-h-screen">
+      <article className="max-w-[68rem] mx-auto px-6 sm:px-8 py-10 sm:py-14">
+        <div className="lg:w-[69%] animate-pulse">
+          <div className="h-10 bg-neutral-200/80 rounded-lg w-3/4 mb-4" />
 
-          {/* Date and read time skeleton */}
-          <div className="flex items-center mb-8">
-            <div className="h-4 bg-gray-200 rounded w-24"></div>
-            <div className="mx-2">•</div>
-            <div className="h-4 bg-gray-200 rounded w-20"></div>
+          <div className="flex items-center mb-10">
+            <div className="h-4 bg-neutral-200/70 rounded w-24" />
+            <div className="mx-2.5 text-neutral-300">/</div>
+            <div className="h-4 bg-neutral-200/70 rounded w-20" />
           </div>
 
-          {/* Content skeleton */}
           <div className="space-y-4">
-            <div className="h-4 bg-gray-200 rounded w-full"></div>
-            <div className="h-4 bg-gray-200 rounded w-5/6"></div>
-            <div className="h-4 bg-gray-200 rounded w-4/6"></div>
-            <div className="h-4 bg-gray-200 rounded w-full"></div>
-            <div className="h-4 bg-gray-200 rounded w-5/6"></div>
-            <div className="h-4 bg-gray-200 rounded w-3/6"></div>
+            <div className="h-4 bg-neutral-200/70 rounded w-full" />
+            <div className="h-4 bg-neutral-200/70 rounded w-11/12" />
+            <div className="h-4 bg-neutral-200/70 rounded w-4/5" />
+            <div className="h-4 bg-neutral-200/70 rounded w-full" />
+            <div className="h-4 bg-neutral-200/70 rounded w-5/6" />
+            <div className="h-4 bg-neutral-200/70 rounded w-2/3" />
           </div>
         </div>
       </article>
