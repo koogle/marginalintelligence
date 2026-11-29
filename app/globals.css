@@ -173,6 +173,10 @@ samp,
   color: var(--page-ink);
   margin-top: 1.3em;
   margin-bottom: 1.3em;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .reading-prose a {
@@ -254,6 +258,9 @@ samp,
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--page-muted);
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 .margin-note-checkbox:checked + .margin-note {

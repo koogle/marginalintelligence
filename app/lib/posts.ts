@@ -278,5 +278,7 @@ export async function getPost(id: string): Promise<Post | null> {
 export async function getAllPosts(): Promise<Post[]> {
   const postPromises = Object.keys(posts).map(getPost);
   const allPosts = await Promise.all(postPromises);
-  return allPosts.filter((post): post is Post => post !== null);
+  return allPosts
+    .filter((post): post is Post => post !== null)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
