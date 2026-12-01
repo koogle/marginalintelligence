@@ -217,7 +217,6 @@ export const posts: Record<
     id: "malama-model",
     title: "Training my own LLM from scratch",
     date: "2026-11-29",
-    draft: true,
   },
 };
 
